@@ -40,7 +40,7 @@ jobs:
         uses: geode-sdk/build-geode-mod@main
         with:
           combine: true
-          sdk: nightly
+          sdk: v6.1.0
           cli: nightly
           target: ${{ matrix.config.target }}
 
