@@ -71,7 +71,26 @@ struct GoIndicatorPauseLayer final : geode::Modify<GoIndicatorPauseLayer, PauseL
         auto pl = PlayLayer::get();
         if (!pl || pl->m_level->isPlatformer()) return;
 
-        auto menu = this->getChildByID("right-button-menu");
+        // In 2.2091 the pause layer contents were moved into a main layer, so the
+        // side menu may no longer be a direct child of the layer. Search recursively.
+        CCNode* menu = this->getChildByIDRecursive("right-button-menu");
+        if (!menu) {
+            // Fallback in case the menu was renamed/removed: make our own right-side menu.
+            auto winSize = cocos2d::CCDirector::get()->getWinSize();
+            auto fallback = cocos2d::CCMenu::create();
+            fallback->setID("right-button-menu-fallback"_spr);
+            fallback->setContentSize({ 40.f, 120.f });
+            fallback->setAnchorPoint({ 1.f, 0.5f });
+            fallback->setPosition({ winSize.width - 5.f, winSize.height * 0.5f });
+            fallback->setLayout(
+                geode::ColumnLayout::create()
+                    ->setAxisAlignment(geode::AxisAlignment::Center)
+                    ->setGap(4.f)
+            );
+            this->addChild(fallback);
+            menu = fallback;
+        }
+
         auto btnSprite = geode::CircleButtonSprite::createWithSprite("button-icon.png"_spr, 1.f,
             geode::CircleBaseColor::Green, geode::CircleBaseSize::Tiny
         );
