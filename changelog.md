@@ -1,3 +1,8 @@
+# 1.4.0
+- Ported to Geometry Dash 2.2091
+- Updated to Geode v6.1.0
+- Pause menu button is now found even when the pause layer hierarchy changes
+
 # 1.3.0
 - Ported to Geometry Dash 2.2081
 - Added individual label scale option (thanks @glowrock)
