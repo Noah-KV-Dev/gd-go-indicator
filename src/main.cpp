@@ -1,4 +1,9 @@
+// Geode v6 strips the "include/" prefix from dependency headers
+#if __has_include(<cvolton.level-id-api/EditorIDs.hpp>)
+#include <cvolton.level-id-api/EditorIDs.hpp>
+#else
 #include <cvolton.level-id-api/include/EditorIDs.hpp>
+#endif
 #include <Geode/modify/PauseLayer.hpp>
 
 #include "layers/LevelIndicatorsList.hpp"
